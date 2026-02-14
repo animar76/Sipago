@@ -1,0 +1,140 @@
+:root {
+    --primary-color: #4a3b8d;
+    --accent-color: #e67e22;
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-muted: #888;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* Cambiado a columna para apilar logo, container y footer */
+    align-items: center;     /* Centra los elementos horizontalmente */
+    min-height: 100vh;       /* Asegura que ocupe al menos toda la altura */
+}
+
+/* --- Estilos del Logo y Animación --- */
+.logo-container {
+    margin-bottom: 25px;
+    /* Opcional: si la imagen original tiene fondo blanco y quieres que sea redondo */
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.rotating-logo {
+    width: 120px; /* Ajusta el tamaño según necesites */
+    height: auto;
+    display: block;
+    /* Aplicación de la animación: nombre, duración, tipo, repetición */
+    animation: spin 15s linear infinite;
+}
+
+/* Definición de la animación de rotación */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* --- Estilos del Contenedor Principal --- */
+.container {
+    width: 100%;
+    max-width: 950px;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    margin-bottom: 30px; /* Espacio antes del footer */
+}
+
+h1 { color: var(--primary-color); text-align: center; margin-top: 0;}
+.subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+input {
+    padding: 15px;
+    width: 250px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    text-align: center;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* --- Estilos de la Tabla --- */
+.table-title {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px 8px 0 0;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background: white;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #444;
+    padding: 12px;
+    border-bottom: 2px solid #eee;
+    text-align: right;
+    font-weight: 600;
+}
+
+th:first-child, td:first-child { text-align: center; }
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: right;
+}
+
+.tax-col { color: var(--accent-color); font-weight: 500; }
+.total-final { font-weight: bold; color: #27ae60; }
+.placeholder-text { text-align: center; color: var(--text-muted); font-style: italic; }
+
+
+/* --- Estilos del Footer --- */
+footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding-bottom: 20px;
+    margin-top: auto; /* Empuja el footer al final si hay poco contenido */
+}
+
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    table { font-size: 0.85rem; }
+    th, td { padding: 8px; }
+    .rotating-logo { width: 100px; }
+}
